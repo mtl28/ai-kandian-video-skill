@@ -4,7 +4,22 @@
     {
       "name": "daily_briefing_to_video",
       "input": "根据今天的AI简报生成抖音科普视频，暗黑科技风格",
-      "assertions": ["Produces 9:16 video", "Uses real materials only", "Includes all topics", "Ends with 谢谢观看"]
+      "assertions": ["Produces one 9:16 1080x1920 video", "Plain dark canvas with contain, no workstation bezel", "Uses briefing images plus related real materials", "Explains terms inside the item with no meta 科普 cue", "Includes all topics", "Ends with 谢谢观看"]
+    },
+    {
+      "name": "youtube_shorts_vertical_only",
+      "input": "根据今天的AI简报做一条 YouTube Shorts",
+      "assertions": ["Outputs 1080x1920 only", "Does not also produce a 16:9 version", "Contain-fit on a plain dark canvas"]
+    },
+    {
+      "name": "yunxi_voice",
+      "input": "配音用云溪",
+      "assertions": ["Uses edge-tts zh-CN-YunxiNeural", "atempo 1.18x unless the user also changes the rate"]
+    },
+    {
+      "name": "narration_inline_explain",
+      "input": "别照着简报念，难词要讲清楚",
+      "assertions": ["Explains terms in the sentences after the news item", "VO and SRT contain no meta cue such as 科普一下 or 顺便把几个难词讲清楚"]
     },
     {
       "name": "precise_timing_adjust",
@@ -14,7 +29,7 @@
     {
       "name": "subtitle_punctuation",
       "input": "字幕中的标点符号用空格代替",
-      "assertions": ["SRT punctuation replaced by spaces", "FontSize=11 bottom alignment"]
+      "assertions": ["SRT punctuation replaced by spaces", "FontSize=11, BorderStyle=4, MarginV=40, side margins 40"]
     }
   ]
 }
